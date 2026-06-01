@@ -1,0 +1,13 @@
+
+receivedCustomerInput: /webapi/aiAnalysisReport/receivedCustomerInput
+detailsForView: /webapi/aiAnalysisReport/detailsForView
+showUserReport: /webapi/aiAnalysisReport/showUserReport
+
+details: /webapi/aiAnalysisReport/details
+
+unlock: /webapi/aiAnalysisReport/unlock
+
+duration: /webapi/integration/duration
+query: /webapi/integration/query
+#direct: /webapi/integration/direct
+direct: /miniapp/integration/direct

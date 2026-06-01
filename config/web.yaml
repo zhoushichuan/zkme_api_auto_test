@@ -1,0 +1,4 @@
+
+checkEmail: /webapi/api/checkEmail
+login: /webapi/api/login
+getFirebaseToken: /api/getFirebaseToken

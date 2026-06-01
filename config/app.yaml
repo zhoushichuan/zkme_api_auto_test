@@ -1,0 +1,2 @@
+checkEmail: /zkserapi/api/checkEmail
+login: /zkserapi/api/login

@@ -1,0 +1,126 @@
+# 开发环境构建流水线
+kind: pipeline
+name: runner auto test
+type: docker
+concurrency:
+  limit: 1
+steps:
+  - name: sleep and waiting for api server start
+    image: alpine
+    commands:
+      - echo $ZKME_SERVER_HEADS
+      - sleep 120
+    when:
+      ref:
+        - refs/heads/run
+  # 打包 当在 runner 上提交时重新打包生成 python 执行环境
+  - name: docker build
+    image: plugins/docker
+    pull: if-not-exists
+    settings:
+      registry: hub.bitkinetic.com
+      repo: hub.bitkinetic.com/test/zkme-auto-test-runner
+      tags: v${DRONE_BUILD_NUMBER}
+      purge: true
+      username:
+        from_secret: docker-hub-username
+      password:
+        from_secret: docker-hub-password
+    when:
+      ref:
+        - refs/heads/runner
+  # 执行测试脚本，所用的环境是上一步生成的镜像。当更新基础镜像时需要手动更新镜像 tag
+  - name: run
+    image: hub.bitkinetic.com/test/zkme-auto-test-runner:v1200
+    pull: if-not-exists
+    commands:
+      - python3 run_autotest.py
+    when:
+      ref:
+        - refs/heads/run
+  - name: upload report
+    image: h.bitkinetic.com/public/ossutil:v1.7.18
+    pull: if-not-exists
+    environment:
+      OSS_ACCESS_KEY_ID:
+        from_secret: oss-access-key-id
+      OSS_ACCESS_KEY_SECRET:
+        from_secret: oss-access-key-secret
+      OssEndpoint:
+        from_secret: oss-endpoint
+      OssBucket:
+        from_secret: oss-bucket
+      LarkBotWebhook:
+        from_secret: lark-bot-webhook
+    commands:
+      - ossutil -e $OssEndpoint -i $OSS_ACCESS_KEY_ID -k $OSS_ACCESS_KEY_SECRET cp -r test_reports oss://$OssBucket/zk-test-reports/${DRONE_BUILD_NUMBER}
+    when:
+      ref:
+        - refs/heads/run
+  - name: notify
+    image: hub.bitkinetic.com/public/deploy:v1
+    pull: if-not-exists
+    environment:
+      DEPLOY_AUTH_KEY:
+        from_secret: deploy-auth-key
+      DEPLOY_SERVER:
+        from_secret: deploy-base-url
+    commands:
+      - env
+      - app call -b
+trigger:
+  ref:
+    include:
+      - refs/heads/runner
+      - refs/heads/run
+  event:
+    - push
+    - tag
+---
+kind: secret
+name: docker-hub-username
+get:
+  path: docker-secret-hub.bitkinetic.com
+  name: username
+---
+kind: secret
+name: docker-hub-password
+get:
+  path: docker-secret-hub.bitkinetic.com
+  name: password
+---
+kind: secret
+name: deploy-base-url
+get:
+  path: drone-deploy-auth-key
+  name: deploy-base-url
+---
+kind: secret
+name: oss-access-key-id
+get:
+  path: test-reports-info
+  name: oss-access-key-id
+---
+kind: secret
+name: oss-access-key-secret
+get:
+  path: test-reports-info
+  name: oss-access-key-secret
+---
+kind: secret
+name: oss-endpoint
+get:
+  path: test-reports-info
+  name: oss-endpoint
+---
+kind: secret
+name: oss-bucket
+get:
+  path: test-reports-info
+  name: oss-bucket
+---
+kind: secret
+name: lark-bot-webhook
+get:
+  path: test-reports-info
+  name: lark-bot-webhook

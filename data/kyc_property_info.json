@@ -1,0 +1,255 @@
+{
+    "code": 80000000,
+    "data": [
+        {
+            "additionalTitle": null,
+            "adminKycPropertyBoList": [
+                {
+                    "additionalTitle": null,
+                    "kycVerifyProperty": "Mainnet",
+                    "status": 3,
+                    "value": [
+                        {
+                            "id": 37,
+                            "isSelect": null,
+                            "level": 1,
+                            "symbol": "https://src.zk.me/icon/aptos.svg",
+                            "value": "Aptos"
+                        },
+                        {
+                            "id": 38,
+                            "isSelect": null,
+                            "level": 2,
+                            "symbol": "https://src.zk.me/icon/arb.svg",
+                            "value": "Arbitrum"
+                        },
+                        {
+                            "id": 40,
+                            "isSelect": null,
+                            "level": 2,
+                            "symbol": "https://src.zk.me/icon/eth.svg",
+                            "value": "Ethereum"
+                        },
+                        {
+                            "id": 42,
+                            "isSelect": null,
+                            "level": 2,
+                            "symbol": "https://src.zk.me/icon/xlayer.svg",
+                            "value": "X Layer"
+                        },
+                        {
+                            "id": 43,
+                            "isSelect": null,
+                            "level": 1,
+                            "symbol": "https://src.zk.me/icon/bouncebit.svg",
+                            "value": "BounceBit"
+                        },
+                        {
+                            "id": 51,
+                            "isSelect": null,
+                            "level": 2,
+                            "symbol": "https://src.zk.me/icon/ton.svg",
+                            "value": "The Open Network"
+                        },
+                        {
+                            "id": 88,
+                            "isSelect": null,
+                            "level": 2,
+                            "symbol": "https://src.zk.me/icon/plume.svg",
+                            "value": "Plume"
+                        },
+                        {
+                            "id": 92,
+                            "isSelect": null,
+                            "level": 2,
+                            "symbol": "https://src.zk.me/icon/solana.svg",
+                            "value": "Solana"
+                        },
+                        {
+                            "id": 94,
+                            "isSelect": null,
+                            "level": 2,
+                            "symbol": "https://src.zk.me/icon/kaia.svg",
+                            "value": "Kaia"
+                        }
+                    ]
+                },
+                {
+                    "additionalTitle": null,
+                    "kycVerifyProperty": "Testnet",
+                    "status": 3,
+                    "value": [
+                        {
+                            "id": 50,
+                            "isSelect": null,
+                            "level": 2,
+                            "symbol": "https://src.zk.me/icon/plume.svg",
+                            "value": "Plume Testnet"
+                        },
+                        {
+                            "id": 89,
+                            "isSelect": null,
+                            "level": 2,
+                            "symbol": "https://src.zk.me/icon/moca.svg",
+                            "value": "Moca Chain Testnet"
+                        }
+                    ]
+                }
+            ],
+            "id": 1,
+            "levelDescription": "On which chain will you verify your users?",
+            "levelName": "1",
+            "status": 0
+        },
+        {
+            "additionalTitle": null,
+            "adminKycPropertyBoList": [
+                {
+                    "additionalTitle": null,
+                    "kycVerifyProperty": "Age",
+                    "status": 2,
+                    "value": [
+                        {
+                            "id": 18,
+                            "isSelect": null,
+                            "level": null,
+                            "symbol": "Over",
+                            "value": "16"
+                        },
+                        {
+                            "id": 19,
+                            "isSelect": null,
+                            "level": null,
+                            "symbol": "Over",
+                            "value": "17"
+                        },
+                        {
+                            "id": 2,
+                            "isSelect": null,
+                            "level": null,
+                            "symbol": "Over",
+                            "value": "18"
+                        },
+                        {
+                            "id": 5,
+                            "isSelect": null,
+                            "level": null,
+                            "symbol": "Over",
+                            "value": "19"
+                        },
+                        {
+                            "id": 6,
+                            "isSelect": null,
+                            "level": null,
+                            "symbol": "Over",
+                            "value": "20"
+                        },
+                        {
+                            "id": 7,
+                            "isSelect": null,
+                            "level": null,
+                            "symbol": "Over",
+                            "value": "21"
+                        },
+                        {
+                            "id": 8,
+                            "isSelect": null,
+                            "level": null,
+                            "symbol": "Over",
+                            "value": "22"
+                        }
+                    ]
+                },
+                {
+                    "additionalTitle": null,
+                    "kycVerifyProperty": "Citizenship",
+                    "status": 2,
+                    "value": [
+                        {
+                            "id": 4,
+                            "isSelect": null,
+                            "level": null,
+                            "symbol": "",
+                            "value": ""
+                        }
+                    ]
+                }
+            ],
+            "id": 2,
+            "levelDescription": "Set your passable requirements",
+            "levelName": "2",
+            "status": 0
+        },
+        {
+            "additionalTitle": null,
+            "adminKycPropertyBoList": [
+                {
+                    "additionalTitle": null,
+                    "kycVerifyProperty": "Sanctions, Warnings, and Fitness & Probity",
+                    "status": 0,
+                    "value": [
+                        {
+                            "id": 13,
+                            "isSelect": null,
+                            "level": null,
+                            "symbol": "",
+                            "value": ""
+                        }
+                    ]
+                }
+            ],
+            "id": 3,
+            "levelDescription": "AML Screening",
+            "levelName": "3",
+            "status": 0
+        },
+        {
+            "additionalTitle": null,
+            "adminKycPropertyBoList": [
+                {
+                    "additionalTitle": null,
+                    "kycVerifyProperty": "A user's real identity can only be verified through KYC once within this KYC Program",
+                    "status": 3,
+                    "value": [
+                        {
+                            "id": 90,
+                            "isSelect": null,
+                            "level": null,
+                            "symbol": "",
+                            "value": ""
+                        }
+                    ]
+                }
+            ],
+            "id": 4,
+            "levelDescription": "Uniqueness check",
+            "levelName": "4",
+            "status": 0
+        },
+        {
+            "additionalTitle": null,
+            "adminKycPropertyBoList": [
+                {
+                    "additionalTitle": null,
+                    "kycVerifyProperty": "Location",
+                    "status": 2,
+                    "value": [
+                        {
+                            "id": 36,
+                            "isSelect": null,
+                            "level": null,
+                            "symbol": "",
+                            "value": ""
+                        }
+                    ]
+                }
+            ],
+            "id": 5,
+            "levelDescription": "Geolocation check",
+            "levelName": "5",
+            "status": 0
+        }
+    ],
+    "msg": "success",
+    "timestamp": 1754908595869
+}

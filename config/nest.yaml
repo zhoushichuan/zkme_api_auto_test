@@ -1,0 +1,14 @@
+
+sendDigits: /nest/api/sendDigitsV2
+verifyDigits: /nest/api/verifyDigits
+design: /nest/api/mchInfo/design
+get: /nest/api/token/get
+get_access_token: /api/token/get
+validate: /nest/api/auth/validate
+sendVerifyEmail: /nest/api/account/sendVerifyEmail
+register: /nest/api/account/register
+verifyLink: /nest/api/account/verifyLink
+updateUrls: /nest/api/mchInfo/updateUrls
+generate: /nest/api/apikey/generate
+get_mch_info: /nest/api/mchInfo/get
+updateMchConfig: /nest/api/mchInfo/updateMchConfig

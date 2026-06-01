@@ -1,0 +1,19 @@
+{
+  "name": "Bug统计日报 - 每周一三五 10:00",
+  "description": "每周一、三、五上午10:00自动查询禅道zkMe项目近7天Bug数据，发送飞书统计日报",
+  "schedule": {
+    "cron": "30 10 * * 1,3,5",
+    "timezone": "Asia/Shanghai"
+  },
+  "task": {
+    "type": "command",
+    "command": "D:\\Cursor\\auto_test\\zkme_auto_test\\scripts\\ai_daily_report\\run_bug_report.bat",
+    "working_directory": "D:\\Cursor\\auto_test\\zkme_auto_test\\scripts\\ai_daily_report"
+  },
+  "retry": {
+    "max_attempts": 2,
+    "delay_seconds": 60
+  },
+  "notify_on_failure": true,
+  "log_file": "D:\\Cursor\\auto_test\\zkme_auto_test\\scripts\\ai_daily_report\\run_bug_report.log"
+}
